@@ -1,0 +1,637 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Convivencia Escolar - Escuela Andrés Bello</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&family=Dancing+Script:wght@700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <style>
+        /* === RESET & BASE === */
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background: linear-gradient(135deg, #e0f7fa, #fff8e1);
+            color: #333;
+            line-height: 1.6;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* === HEADER === */
+        header {
+    background: #003366;
+    color: #fff;
+    padding: 1rem 2rem;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+}
+
+.header-container {
+    max-width: 1400px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 1.5rem;
+        }
+        
+       /* LOGO RECTANGULAR */
+.logo-container {
+    width: 140px;
+    height: 90px;
+    background: rgba(255,255,255,0);
+    padding: 0.5rem;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+}
+
+.logo-container img {
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain;
+    border-radius: 8px;
+}
+
+/* TÍTULO MÁS EQUILIBRADO */
+.title-container {
+    flex: 1;
+    text-align: center;
+    min-width: 300px;
+}
+
+.title-container h1 {
+    font-family: 'Dancing Script', cursive;
+    font-size: 2.4rem;     /* Reducido de 3rem */
+    margin-bottom: 0.1rem;
+    text-shadow: 1px 1px 3px rgba(0,0,0,0.3);
+}
+
+.title-container h2 {
+    font-size: 1.3rem;     /* Reducido de 1.6rem */
+    font-weight: 600;
+    letter-spacing: 0.8px;
+    opacity: 0.9;
+}
+
+/* RESPONSIVE */
+@media (max-width: 768px) {
+    .header-container {
+        flex-direction: column;
+        text-align: center;
+        gap: 1rem;
+    }
+    .title-container h1 { font-size: 2rem; }
+    .title-container h2 { font-size: 1.1rem; }
+    .logo-container { width: 120px; height: 80px; }
+}
+
+        /* === BANNER DE BOTONES === */
+        .banner {
+            background: linear-gradient(90deg, #ff6b6b, #feca57);
+            padding: 1.5rem 0;
+            text-align: center;
+            box-shadow: 0 6px 15px rgba(0,0,0,0.2);
+            margin: 0 2rem 2rem;
+            border-radius: 20px;
+        }
+        .btn-container {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 1.5rem;
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 1rem;
+        }
+        .pulse-btn {
+            background: #fff;
+            color: #003366;
+            padding: 1rem 2rem;
+            font-weight: 700;
+            font-size: 1.1rem;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            box-shadow: 0 8px 15px rgba(0,0,0,0.2);
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            animation: pulse 2s infinite;
+        }
+        .pulse-btn:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 20px rgba(0,0,0,0.3);
+        }
+        .pulse-btn::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 300%;
+            height: 300%;
+            background: rgba(255,255,255,0.3);
+            border-radius: 50%;
+            transform: translate(-50%, -50%) scale(0);
+            transition: transform 0.6s;
+        }
+        .pulse-btn:active::before {
+            transform: translate(-50%, -50%) scale(1);
+        }
+        @keyframes pulse {
+            0% { box-shadow: 0 8px 15px rgba(0,0,0,0.2); }
+            50% { box-shadow: 0 12px 25px rgba(0,0,0,0.35); }
+            100% { box-shadow: 0 8px 15px rgba(0,0,0,0.2); }
+        }
+
+        /* === MODAL FLOTANTE === */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: rgba(0,0,0,0.7);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+            padding: 1rem;
+            overflow-y: auto;
+        }
+        .modal.active { display: flex; }
+        .modal-content {
+            background: #fff;
+            width: 90%;
+            max-width: 900px;
+            max-height: 90vh;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+            position: relative;
+            animation: modalPop 0.4s ease-out;
+        }
+        @keyframes modalPop {
+            from { transform: scale(0.7); opacity: 0; }
+            to { transform: scale(1); opacity: 1; }
+        }
+        .modal-header {
+            background: #003366;
+            color: #fff;
+            padding: 1rem 1.5rem;
+            font-size: 1.4rem;
+            font-weight: 600;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .close-modal {
+            background: none;
+            border: none;
+            color: #fff;
+            font-size: 2rem;
+            cursor: pointer;
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            transition: background 0.3s;
+        }
+        .close-modal:hover { background: rgba(255,255,255,0.2); }
+        .modal-body {
+            padding: 2rem;
+            max-height: calc(90vh - 100px);
+            overflow-y: auto;
+            font-size: 1.1rem;
+            line-height: 1.8;
+        }
+        .modal-body img, .modal-body video, .modal-body iframe {
+            max-width: 100%;
+            height: auto;
+            border-radius: 12px;
+            margin: 1rem 0;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+        .modal-body audio { width: 100%; margin: 1rem 0; }
+
+        /* === MENSAJE CENTRAL === */
+        main {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 3rem 2rem;
+            text-align: center;
+        }
+        .central-message {
+            background: rgba(255,255,255,0.9);
+            padding: 3rem 2rem;
+            border-radius: 25px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.15);
+            max-width: 1000px;
+            margin: 0 auto;
+            animation: float 6s ease-in-out infinite;
+        }
+        .central-message p {
+            font-family: 'Dancing Script', cursive;
+            font-size: 2.2rem;
+            color: #003366;
+            text-shadow: 1px 1px 3px rgba(0,0,0,0.1);
+            line-height: 1.5;
+        }
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-15px); }
+        }
+
+        /* === FOOTER CON ICONOS === */
+        footer {
+            background: #003366;
+            color: #fff;
+            padding: 2rem 1rem;
+            text-align: center;
+            font-size: 0.95rem;
+        }
+        .footer-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 1.5rem;
+            align-items: center;
+        }
+        .footer-item {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.8rem;
+            flex-wrap: wrap;
+        }
+        .footer-item i {
+            font-size: 1.4rem;
+            color: #feca57;
+            width: 40px;
+            text-align: center;
+        }
+        .footer-item strong {
+            color: #ff6b6b;
+            font-size: 1.05rem;
+            display: block;
+            width: 100%;
+        }
+        .footer-item a {
+            color: #feca57;
+            text-decoration: none;
+            transition: color 0.3s;
+            word-break: break-word;
+        }
+        .footer-item a:hover { color: #fff; }
+
+        /* === RESPONSIVE === */
+        @media (max-width: 768px) {
+            .header-container { flex-direction: column; text-align: center; }
+            .title-container { margin: 1rem 0; }
+            .title-container h1 { font-size: 2.4rem; }
+            .title-container h2 { font-size: 1.4rem; }
+            .banner { margin: 1rem; }
+            .central-message p { font-size: 1.8rem; }
+            .pulse-btn { padding: 0.8rem 1.5rem; font-size: 1rem; }
+            .footer-item { flex-direction: column; text-align: center; }
+            .footer-item i { margin-bottom: 0.3rem; }
+        }
+        
+        
+        
+        
+        .presentacion-container {
+    position: relative;
+    /* 56.25% = (9 / 16) * 100 para un ratio 16:9 */
+    padding-bottom: 56.25%; 
+    padding-top: 0;
+    height: 0;
+    overflow: hidden; /* Asegura que no se muestren barras de desplazamiento innecesarias */
+    width: 100%;
+    margin-bottom: 15px; /* Pequeño espacio debajo */
+}
+
+.presentacion-container iframe {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+}
+
+/* Opcional: Para asegurar que el modal-body no limite demasiado el ancho */
+.modal-body {
+    padding: 20px; /* Ajusta tu padding según sea necesario */
+}
+
+/* Opcional: Si el modal-content necesita ajustarse al contenido */
+.modal-content {
+    /* Ejemplo para un modal que ocupa la mayor parte de la pantalla */
+    width: 90%; 
+    max-width: 900px; /* Limita el ancho máximo en pantallas muy grandes */
+}
+     
+   
+   
+ /* Estilos para el contenedor de la imagen de Canva */
+.canva-embed-container {
+    position: relative;
+    width: 100%;
+    /* Valor ajustado a la proporción 940x788 px (83.83%) */
+    padding-bottom: 83.83%; 
+    height: 0;
+    overflow: hidden; /* Mantiene la clave para recortar cualquier exceso */
+    max-width: 100%; 
+    margin: 20px auto; 
+}
+
+/* Estilos para el iframe que se estira para llenar el contenedor */
+.canva-embed-container iframe {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    /* Asegúrate de tener frameborder="0" en el HTML para eliminar el marco feo */
+}
+
+/* Opcional: Estilos para el texto */
+.central-message p {
+    font-size: 1.2em;
+    line-height: 1.5;
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+
+        
+        
+    </style>
+</head>
+<body>
+
+    <!-- HEADER -->
+   <!-- HEADER ACTUALIZADO -->
+<header>
+    <div class="header-container">
+        <!-- LOGO DESDE CARPETA (SIN CÍRCULO) -->
+        <div class="logo-container" id="logo-container">
+            <img src="LogoAB.png" alt="Logo Escuela Andrés Bello">
+        </div>
+
+        <div class="title-container">
+            <h1>Convivencia Escolar</h1>
+            <h2>Escuela Andrés Bello</h2>
+        </div>
+
+        <div style="width:140px;"></div> <!-- Espaciador -->
+    </div>
+</header>
+
+    <!-- BANNER DE BOTONES (AHORA DEBAJO DEL HEADER, SIN SUPERPONERSE) -->
+    <section class="banner">
+        <div class="btn-container">
+            <button class="pulse-btn" data-modal="modal1">Normas de Convivencia</button>
+            <button class="pulse-btn" data-modal="modal2">Video del mes</button>
+            <button class="pulse-btn" data-modal="modal3">Recursos</button>
+            <button class="pulse-btn" data-modal="modal4">Historial</button>
+            <!-- Duplica con data-modal="modalX" -->
+        </div>
+    </section>
+
+    <!-- MODALES -->
+    
+    
+    <div class="modal" id="modal1">
+        <div class="modal-content">
+            <div class="modal-header">
+                <span>Normas de Convivencia</span>
+                <button class="close-modal">&times;</button>
+            </div>
+            <div class="modal-body" contenteditable="true">
+<p style="text-align: center; font-weight: bold;">
+    La disciplina, en su significado original, se refiere a "enseñanza" o "instrucción", no a castigo o regaño.
+</p>
+
+                <div style="width: 100%;"><div style="position: relative; padding-bottom: 56.25%; padding-top: 0; height: 0;">
+                
+                
+<img src="NORMAS.jpg" alt="Normas de buenos modales">
+
+
+                
+              </div> </div>
+            </div>
+        </div>
+    </div>
+    
+    
+
+    
+
+ <div class="modal" id="modal2">
+    <div class="modal-content">
+        <div class="modal-header">
+            <span>Video del mes</span>
+            <button class="close-modal">&times;</button>
+        </div>
+        <div class="modal-body" contenteditable="true">
+            <p></p>
+            
+            <div class="presentacion-container">
+                
+                <iframe 
+                    src="https://docs.google.com/presentation/d/e/2PACX-1vSEQ9nYe6vs4Veqbgy_m02n4SqMMphD3zZAKBX-ccU0jqhVNSJWfsLcQ0qYzz1IJUr9to69D9VNAB_a/pubembed?start=false&loop=false&delayms=3000" 
+                    frameborder="0" 
+                    width="100%" 
+                    height="100%" 
+                    allowfullscreen="true" 
+                    mozallowfullscreen="true" 
+                    webkitallowfullscreen="true"
+                ></iframe> 
+                
+            </div> 
+            
+        </div>
+    </div>
+</div>
+
+
+
+
+
+<div class="modal" id="modal3">
+        <div class="modal-content">
+            <div class="modal-header">
+                <span>Recursos</span>
+                <button class="close-modal">&times;</button>
+            </div>
+            <div class="modal-body" contenteditable="true">
+                <p>Recursos educativos.</p>
+                
+                <div style="width: 100%;"><div style="position: relative; padding-bottom: 56.25%; padding-top: 0; height: 0;">
+                
+               <div style="width: 100%;"><div style="position: relative; padding-bottom: 56.25%; padding-top: 0; height: 0;"><iframe title="Recursos del mes" frameborder="0" width="1200" height="675" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%;" src="https://view.genially.com/6914a3850acd7f3b6b220406" type="text/html" allowscriptaccess="always" allowfullscreen="true" scrolling="yes" allownetworking="all"></iframe> </div> </div> 
+                
+                </div> </div>
+                
+            </div>
+        </div>
+    </div>
+
+
+
+    <div class="modal" id="modal4">
+    <div class="modal-content">
+        <div class="modal-header">
+            <span>Historial</span>
+            <button class="close-modal">&times;</button>
+        </div>
+        <div class="modal-body" contenteditable="true">
+            <p></p>
+            
+            <div class="presentacion-container">
+                
+                <iframe 
+                    src="https://docs.google.com/presentation/d/e/2PACX-1vTqRboJ-lt23A0bpP-ChdmDHId5kxMVYGg9KwPYRgFdFHaAf9iU79i4mRESAOfkxbqk-Zh5kVIja0o5/pubembed?start=false&loop=false&delayms=3000" 
+                    frameborder="0" 
+                    width="100%" 
+                    height="100%" 
+                    allowfullscreen="true" 
+                    mozallowfullscreen="true" 
+                    webkitallowfullscreen="true"
+                ></iframe> 
+                
+                
+                
+            </div> 
+            
+        </div>
+    </div>
+</div>
+
+    <!-- MENSAJE CENTRAL -->
+    
+    <main>
+    <div class="central-message">
+        <p>"La enseñanza que deja huella no es la que se hace de cabeza a cabeza, sino de corazón a corazón". (Howard G. Hendricks)</p>
+        
+        <div class="canva-embed-container">
+            <iframe 
+                src="https://www.canva.com/design/DAG4f3_NIBM/PXcF6YJLfEJb6zoaih8xsg/view?utm_content=DAG4f3_NIBM&utm_campaign=designshare&utm_medium=link2&utm_source=uniquelinks&utlId=hec5d830999&embed=true"
+                loading="lazy" 
+                frameborder="0"  style="position: absolute; width: 100%; height: 100%; top: 0; left: 0; padding: 0; margin: 0;"
+                allowfullscreen="allowfullscreen"
+                allow="fullscreen"
+            ></iframe>
+        </div>
+    </div>
+</main>
+    
+    
+    
+    <!-- FOOTER CON ICONOS -->
+    <footer>
+        <div class="footer-container">
+            <div class="footer-item">
+                <i class="fas fa-map-marker-alt"></i>
+                <div>
+                    <strong>Dirección</strong>
+                    Padre las Casas, Padre De Las Casas, Araucanía, Chile 4780000
+                </div>
+            </div>
+            <div class="footer-item">
+                <i class="fab fa-instagram"></i>
+                <div>
+                    <strong>Ig</strong>
+                    <a href="https://instagram.com/escuelaandresbelloaraucania" target="_blank">@escuelaandresbelloaraucania</a>
+                </div>
+            </div>
+            <div class="footer-item">
+                <i class="fas fa-phone"></i>
+                <div>
+                    <strong>Tel</strong>
+                    <a href="tel:+56932999729">9 3299 9729</a>
+                </div>
+            </div>
+            <div class="footer-item">
+                <i class="fas fa-envelope"></i>
+                <div>
+                    <strong>Mail</strong>
+                    <a href="mailto:esc.andresbelloaraucania@gmail.com">esc.andresbelloaraucania@gmail.com</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // === MODALES ===
+        document.querySelectorAll('.pulse-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                const modalId = btn.getAttribute('data-modal');
+                document.getElementById(modalId).classList.add('active');
+            });
+        });
+
+        document.querySelectorAll('.close-modal').forEach(close => {
+            close.addEventListener('click', () => {
+                close.closest('.modal').classList.remove('active');
+            });
+        });
+
+        document.querySelectorAll('.modal').forEach(modal => {
+            modal.addEventListener('click', e => {
+                if (e.target === modal) modal.classList.remove('active');
+            });
+        });
+
+        // === INSERTAR LOGO BASE64 (DESCOMENTA Y PEGA) ===
+        // document.getElementById('logo-container').innerHTML = '<img src="data:image/png;base64,..." alt="Logo" style="width:100%;height:100%;border-radius:50%;object-fit:contain;">';
+
+        // === FUNCIÓN PARA AGREGAR BOTONES Y MODALES DINÁMICOS ===
+        function addButtonAndModal(title, modalId) {
+            const btn = document.createElement('button');
+            btn.className = 'pulse-btn';
+            btn.textContent = title;
+            btn.setAttribute('data-modal', modalId);
+            document.querySelector('.btn-container').appendChild(btn);
+
+            const modal = document.createElement('div');
+            modal.className = 'modal';
+            modal.id = modalId;
+            modal.innerHTML = `
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <span>${title}</span>
+                        <button class="close-modal">&times;</button>
+                    </div>
+                    <div class="modal-body" contenteditable="true">
+                        <p>Contenido personalizable.</p>
+                    </div>
+                </div>
+            `;
+            document.body.appendChild(modal);
+
+            btn.addEventListener('click', () => document.getElementById(modalId).classList.add('active'));
+            modal.querySelector('.close-modal').addEventListener('click', () => modal.classList.remove('active'));
+            modal.addEventListener('click', e => { if (e.target === modal) modal.classList.remove('active'); });
+        }
+
+        // Ejemplo: addButtonAndModal('Nuevo Tema', 'modal5');
+    </script>
+    
+    
+    
+   
+
+    
+</body>
+</html>
